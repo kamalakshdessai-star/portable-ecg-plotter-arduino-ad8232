@@ -3,23 +3,9 @@
   PORTABLE ECG PLOTTER  —  Arduino Uno + AD8232 Single-Lead Heart Monitor
   ============================================================================
   Project   : Portable ECG Machine
-  Team      : Ashwin Telang, Kamalaksh Dessai, Ashmit Pyati, Smruti B
   Dept.     : Automation & Robotics, KLE Technological University
 
-  WHAT THIS SKETCH DOES
-  ----------------------------------------------------------------------------
-  Your original code only did a raw analogRead() on 3 pins (leftover from an
-  accelerometer example — that's why the Serial Plotter showed 3 almost
-  identical spikes: all 3 pins were seeing the same electrical signal).
-
-  This version actually implements the pipeline your report describes in
-  Chapter 6.2 (Selection of Algorithm):
-      detect -> filter (baseline removal + smoothing) -> QRS/R-peak detect
-      -> calculate BPM -> plot everything in real time
-  It also uses the AD8232's LO+ / LO- leads-off pins, which your hardware
-  already has wired (visible in your photos) but your old code never read.
-
-  HARDWARE WIRING (AD8232 breakout -> Arduino Uno)
+   HARDWARE WIRING (AD8232 breakout -> Arduino Uno)
   ----------------------------------------------------------------------------
     AD8232 OUTPUT  -> Arduino A0     (analog ECG signal)
     AD8232 LO+     -> Arduino D10    (leads-off detect, digital)
@@ -33,10 +19,7 @@
     LA (yellow) -> left arm / left collarbone
     RL (red)    -> right leg / lower right torso (reference/ground electrode)
 
-  If your wiring differs, just change the 3 #define pins below — nothing
-  else in the code needs to change.
-
-  HOW TO VIEW THE OUTPUT
+ VIEW THE OUTPUT
   ----------------------------------------------------------------------------
   Arduino IDE -> Tools -> Serial Plotter, baud rate 9600 (must match
   Serial.begin below). You will see 3 labelled traces:
